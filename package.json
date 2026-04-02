@@ -1,0 +1,25 @@
+{
+  "name": "2dgam-dev",
+  "version": "1.0.0",
+  "description": "2D Side-scrolling Pixel Art Game",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sprites": "OPENROUTER_API_KEY=$(grep OPENROUTER_API_KEY .env | cut -d= -f2) node generate-sprites.js",
+    "sprite": "OPENROUTER_API_KEY=$(grep OPENROUTER_API_KEY .env | cut -d= -f2) node generate-sprites.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "canvas": "^3.2.3",
+    "dotenv": "^17.4.0",
+    "openai": "^6.33.0",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.3"
+  }
+}
