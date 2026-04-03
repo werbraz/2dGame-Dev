@@ -29,10 +29,19 @@ export class PreloadScene extends Phaser.Scene {
       frameHeight: 768
     })
 
-    // tileset และ background เป็น image ธรรมดา (ไม่ใช่ spritesheet)
-    this.load.image('tileset', 'assets/tileset.png')
-    this.load.image('bg-sky',  'assets/bg-sky.png')
-    this.load.image('coin',    'assets/coin.png')
+    this.load.image('tileset',        'assets/tileset.png')
+    this.load.image('tile-ground',    'assets/tile-ground.png')
+    this.load.image('tile-platform',  'assets/tile-platform.png')
+    this.load.image('bg-sky',        'assets/bg-sky.png')
+    this.load.image('bg-mountains',  'assets/bg-mountains.png')
+    this.load.image('bg-trees',      'assets/bg-trees.png')
+    this.load.image('coin',   'assets/coin.png')
+    this.load.image('heart',  'assets/heart.png')
+
+    // slime spritesheet: 1024x768, 2 frames เรียงแนวนอน → frame = 512x768
+    this.load.spritesheet('slime', 'assets/enemy-slime.png', {
+      frameWidth: 512, frameHeight: 768
+    })
   }
 
   create() {

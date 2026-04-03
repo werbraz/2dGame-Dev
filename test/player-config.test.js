@@ -17,15 +17,16 @@ const SCALE_Y = DISPLAY_H / FRAME_H   // 0.0339
 
 // ตำแหน่ง character จริงใน frame (วัดจากภาพ player-sheet.png)
 // knight ยืนอยู่ประมาณ frame_y 30 ถึง 500 (ล่างสุดของตัวละครก่อนเริ่มพื้นที่ว่าง)
-const CHAR_TOP_FRAME    = 30
-const CHAR_BOTTOM_FRAME = 500   // เท้าของ knight ≈ frame y 500
+// วัดจาก pixel จริง (python: rows_with_pixels.min/max บน alpha>30)
+const CHAR_TOP_FRAME    = 193
+const CHAR_BOTTOM_FRAME = 530   // เท้าของ knight วัดได้ frame y=530
 
 // ค่าที่ตั้งใน Player.js (body.setSize / setOffset — หน่วยเป็น frame pixels)
-let BODY = { w: 120, h: 500, offX: 68, offY: 0 }
-let SPAWN_Y = 151
+let BODY = { w: 179, h: 530, offX: 33, offY: 0 }
+let SPAWN_Y = 245
 
-// Ground top จาก GameScene: platform y=165, height=20, origin (0.5,0.5)
-const GROUND_TOP = 165 - 20 / 2   // = 155
+// Ground top จาก GameScene: ground py=260, height=20, origin (0.5,0.5)
+const GROUND_TOP = 260 - 20 / 2   // = 250
 
 // ─── Helper ────────────────────────────────────────────────────────────────
 function bodyWorldRect(spawnY) {

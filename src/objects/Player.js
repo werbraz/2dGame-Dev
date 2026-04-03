@@ -10,15 +10,15 @@ export class Player {
       .setDisplaySize(18, 26)
       .setCollideWorldBounds(true)
 
-    // hitbox — ค่าเป็น frame-pixel space (256x768)
-    // w=120, h=500: ครอบตัวละคร knight ตั้งแต่หัวถึงเท้า (frame y=0..500)
-    // offX=68: เลื่อน body ให้กึ่งกลาง frame
-    // offY=0: เริ่มจากบนสุดของ frame ไม่ให้ลอย
-    // → ผ่าน test/player-config.test.js ทุก case
-    this.sprite.body.setSize(120, 500).setOffset(68, 0)
+    // hitbox — frame-pixel space (256x768)
+    // วัด pixel จริง: visual x=[33,212] y=[193,530]
+    // w=179, h=530: ครอบตัวละครจากหัวถึงเท้าพอดี
+    // offX=33: เริ่มจากขอบซ้ายของ visual character
+    // offY=0: เริ่มจาก sprite top (มี empty space ด้านบนเล็กน้อย ไม่กระทบ)
+    this.sprite.body.setSize(179, 530).setOffset(33, 0)
 
     this.speed     = 90
-    this.jumpPower = -260
+    this.jumpPower = -300  // 300²/(2×600) = 75px > 65px needed for floor2
     this._onGround = false
 
     this.cursors = scene.input.keyboard.createCursorKeys()

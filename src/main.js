@@ -1,7 +1,8 @@
 import Phaser from 'phaser'
-import { PreloadScene } from './scenes/PreloadScene.js'
-import { MenuScene } from './scenes/MenuScene.js'
-import { GameScene } from './scenes/GameScene.js'
+import { PreloadScene }  from './scenes/PreloadScene.js'
+import { MenuScene }     from './scenes/MenuScene.js'
+import { GameScene }     from './scenes/GameScene.js'
+import { GameOverScene } from './scenes/GameOverScene.js'
 
 const config = {
   type: Phaser.AUTO,          // ใช้ WebGL ถ้าได้, ไม่งั้นใช้ Canvas
@@ -15,10 +16,10 @@ const config = {
     default: 'arcade',
     arcade: {
       gravity: { y: 600 },   // แรงโน้มถ่วง (pixel ต่อวินาที²)
-      debug: true             // แสดง hitbox — ปิดเป็น false เมื่อ done
+      debug: false
     }
   },
-  scene: [PreloadScene, MenuScene, GameScene]
+  scene: [PreloadScene, MenuScene, GameScene, GameOverScene]
 }
 
 new Phaser.Game(config)
